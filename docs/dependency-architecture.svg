@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 820" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+  <style>
+    .layer-label { fill: #888; font-size: 15px; }
+    .node-title { fill: #fff; font-size: 17px; font-weight: 600; }
+    .node-desc { fill: rgba(255,255,255,0.7); font-size: 13px; font-style: italic; }
+    .arrow { stroke: #888; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+  </style>
+
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#888"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1100" height="820" fill="#1a1a1a" rx="0"/>
+
+  <!-- Layer 0 -->
+  <text x="60" y="90" class="layer-label">Layer 0</text>
+  <text x="60" y="108" class="layer-label">foundation</text>
+
+  <!-- crystal-structure -->
+  <rect x="390" y="50" width="300" height="90" rx="12" fill="#4a4a4a" filter="url(#shadow)"/>
+  <text x="540" y="82" text-anchor="middle" class="node-title">crystal-structure</text>
+  <text x="540" y="105" text-anchor="middle" class="node-desc">binary struct packing</text>
+  <text x="540" y="122" text-anchor="middle" class="node-desc">ASN.1 DER/BER encoding</text>
+
+  <!-- Layer 1 -->
+  <text x="60" y="260" class="layer-label">Layer 1</text>
+  <text x="60" y="278" class="layer-label">auth</text>
+
+  <!-- crystal-ntlm -->
+  <rect x="160" y="230" width="230" height="75" rx="12" fill="#1a7a6d" filter="url(#shadow)"/>
+  <text x="275" y="262" text-anchor="middle" class="node-title">crystal-ntlm</text>
+  <text x="275" y="285" text-anchor="middle" class="node-desc">NTLMv2, hashes, signing</text>
+
+  <!-- crystal-krb5 -->
+  <rect x="430" y="230" width="230" height="75" rx="12" fill="#1a7a6d" filter="url(#shadow)"/>
+  <text x="545" y="262" text-anchor="middle" class="node-title">crystal-krb5</text>
+  <text x="545" y="285" text-anchor="middle" class="node-desc">TGT/TGS, ASN.1, ccache</text>
+
+  <!-- crystal-spnego -->
+  <rect x="700" y="230" width="230" height="75" rx="12" fill="#1a7a6d" filter="url(#shadow)"/>
+  <text x="815" y="262" text-anchor="middle" class="node-title">crystal-spnego</text>
+  <text x="815" y="285" text-anchor="middle" class="node-desc">auth negotiation wrapper</text>
+
+  <!-- Layer 2 -->
+  <text x="60" y="440" class="layer-label">Layer 2</text>
+  <text x="60" y="458" class="layer-label">transport</text>
+
+  <!-- crystal-smb2 -->
+  <rect x="250" y="420" width="260" height="75" rx="12" fill="#3d3d7a" filter="url(#shadow)"/>
+  <text x="380" y="452" text-anchor="middle" class="node-title">crystal-smb2</text>
+  <text x="380" y="475" text-anchor="middle" class="node-desc">SMB2/3, negotiate, auth</text>
+
+  <!-- crystal-dcerpc -->
+  <rect x="570" y="420" width="260" height="75" rx="12" fill="#3d3d7a" filter="url(#shadow)"/>
+  <text x="700" y="452" text-anchor="middle" class="node-title">crystal-dcerpc</text>
+  <text x="700" y="475" text-anchor="middle" class="node-desc">RPC over SMB/TCP, NDR</text>
+
+  <!-- Layer 3 -->
+  <text x="60" y="630" class="layer-label">Layer 3</text>
+  <text x="60" y="648" class="layer-label">tools</text>
+
+  <!-- smbclient -->
+  <rect x="160" y="610" width="220" height="75" rx="12" fill="#7a3322" filter="url(#shadow)"/>
+  <text x="270" y="642" text-anchor="middle" class="node-title">smbclient</text>
+  <text x="270" y="665" text-anchor="middle" class="node-desc">file ops, shares</text>
+
+  <!-- psexec -->
+  <rect x="430" y="610" width="220" height="75" rx="12" fill="#7a3322" filter="url(#shadow)"/>
+  <text x="540" y="642" text-anchor="middle" class="node-title">psexec</text>
+  <text x="540" y="665" text-anchor="middle" class="node-desc">SCM, remote exec</text>
+
+  <!-- secretsdump -->
+  <rect x="700" y="610" width="220" height="75" rx="12" fill="#7a3322" filter="url(#shadow)"/>
+  <text x="810" y="642" text-anchor="middle" class="node-title">secretsdump</text>
+  <text x="810" y="665" text-anchor="middle" class="node-desc">DRSUAPI, SAM, LSA</text>
+
+  <!-- Arrows: Layer 0 to Layer 1 -->
+  <!-- structure → ntlm -->
+  <path class="arrow" d="M460,140 Q400,185 310,230"/>
+  <!-- structure → krb5 -->
+  <path class="arrow" d="M540,140 L540,230"/>
+  <!-- structure → spnego -->
+  <path class="arrow" d="M620,140 Q680,185 780,230"/>
+
+  <!-- Arrows: Layer 1 to Layer 2 -->
+  <!-- ntlm → smb2 -->
+  <path class="arrow" d="M290,305 Q310,360 360,420"/>
+  <!-- ntlm → dcerpc -->
+  <path class="arrow" d="M330,305 Q500,360 660,420"/>
+  <!-- krb5 → smb2 -->
+  <path class="arrow" d="M500,305 Q450,360 400,420"/>
+  <!-- krb5 → dcerpc -->
+  <path class="arrow" d="M580,305 Q620,360 680,420"/>
+  <!-- spnego → smb2 -->
+  <path class="arrow" d="M760,305 Q570,360 420,420"/>
+  <!-- spnego → dcerpc -->
+  <path class="arrow" d="M815,305 Q780,360 730,420"/>
+
+  <!-- Arrows: Layer 2 to Layer 3 -->
+  <!-- smb2 → smbclient -->
+  <path class="arrow" d="M340,495 Q310,550 290,610"/>
+  <!-- smb2 → psexec -->
+  <path class="arrow" d="M400,495 Q440,550 520,610"/>
+  <!-- smb2 → secretsdump -->
+  <path class="arrow" d="M440,495 Q580,550 770,610"/>
+  <!-- dcerpc → psexec -->
+  <path class="arrow" d="M660,495 Q610,550 560,610"/>
+  <!-- dcerpc → secretsdump -->
+  <path class="arrow" d="M730,495 Q750,550 790,610"/>
+
+</svg>
