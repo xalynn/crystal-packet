@@ -1,5 +1,5 @@
 # Ecosystem Research
-Date: 2026-04-15
+Research performed: 2026-04-12
 
 ## bindata (spider-gazelle/bindata)
 
